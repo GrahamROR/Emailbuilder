@@ -13,7 +13,14 @@ function enrich(rows){return rows.filter(x=>x.idea).map(x=>{let t=[x.category,x.
 function csvParse(text){let rows=[],row=[],cell="",q=false;for(let i=0;i<text.length;i++){let c=text[i],n=text[i+1];if(c=='"'&&q&&n=='"'){cell+='"';i++}else if(c=='"'){q=!q}else if(c==","&&!q){row.push(cell);cell=""}else if((c=="\n"||c=="\r")&&!q){if(c=="\r"&&n=="\n")i++;row.push(cell);if(row.some(x=>x.trim()))rows.push(row);row=[];cell=""}else cell+=c}row.push(cell);if(row.some(x=>x.trim()))rows.push(row);let h=rows.shift().map(x=>x.trim());return rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]||"").trim()]))) }
 function setSunloIdeas(rows,source){let ideas=enrich(rows);LIB=[...FALLBACK,...ideas];localStorage.setItem("sunloIdeas",JSON.stringify(ideas));$("libStatus").textContent=`World library loaded: ${ideas.length} Sunlo ideas + ROR core (${source}).`}
 let saved=localStorage.getItem("sunloIdeas");if(saved){try{setSunloIdeas(JSON.parse(saved),"saved browser data")}catch(e){localStorage.removeItem("sunloIdeas")}}
-fetch("data/sunlo-ideas.json").then(r=>r.json()).then(j=>{if(!saved&&j.ideas&&j.ideas.length){setSunloIdeas(j.ideas,j.status==="full_import"?"repo data":"repo starter slice")}}).catch(e=>{if(!saved)$("libStatus").textContent="Using built-in ROR core worlds only. Upload the Sunlo CSV to use all 112 ideas."});
+fetch("data/sunlo-ideas.json").then(r=>r.json()).then(j=>{
+  const rows = Array.isArray(j) ? j : (j.ideas || []);
+  if(!saved && rows.length){
+    setSunloIdeas(rows, Array.isArray(j) ? "repo data" : (j.status==="full_import" ? "repo data" : "repo starter slice"));
+  }
+}).catch(e=>{
+  if(!saved)$("libStatus").textContent="Using built-in ROR core worlds only. Repository world file could not be loaded.";
+});
 $("csvFile").addEventListener("change",e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{setSunloIdeas(csvParse(r.result),"uploaded CSV")}catch(err){alert("Could not read that CSV. Check the file format.")}};r.readAsText(f)});
 function show(n){if(n>latest)return;document.querySelectorAll(".screen").forEach(x=>x.classList.remove("on"));$("s"+n).classList.add("on");document.querySelectorAll(".step").forEach((x,i)=>x.classList.toggle("on",i===n-1));document.querySelectorAll(".step").forEach((x,i)=>x.classList.toggle("lock",i+1>latest))}
 document.querySelectorAll(".step").forEach(b=>b.onclick=()=>show(+b.dataset.step));
