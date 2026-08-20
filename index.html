@@ -1,38 +1,354 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ROR Email Creative Director</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f4edcf;color:#21181c;font:14px Arial}.app{max-width:1320px;margin:auto;padding:18px}.top{display:flex;justify-content:space-between;border-bottom:3px solid;padding:12px 0;gap:12px}.brand,h2,h3{font-family:Georgia}.brand{font-size:28px;font-weight:bold}.tag,.ey,.btn,.step{font-weight:900;text-transform:uppercase}.tag{background:#ef7cad;border:2px solid;padding:8px}.layout{display:grid;grid-template-columns:340px 1fr;gap:16px;margin-top:16px}.panel{background:#fffaf1;border:3px solid;box-shadow:6px 6px #0002}.side{padding:16px;position:sticky;top:12px;height:max-content}h2{font-size:30px;margin:4px 0 10px;line-height:1}.ey{font-size:11px;letter-spacing:.12em}label{display:block;font-weight:900;margin:11px 0 5px}input,textarea,select{width:100%;padding:9px;border:2px solid;background:#fff}textarea{min-height:76px}.row,.two,.worlds,.metrics{display:grid;gap:8px}.row,.two{grid-template-columns:1fr 1fr}.checks{display:grid;grid-template-columns:1fr 1fr;gap:6px}.check{border:2px solid;padding:7px;font-weight:bold}.check input{width:auto}.btn{border:3px solid;padding:10px;background:#fff;box-shadow:4px 4px #21181c;cursor:pointer}.primary{width:100%;background:#8e1438;color:#fff;margin-top:12px}.blue{background:#466b8f;color:#fff}.pink{background:#ef7cad}.steps{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:3px solid}.step{padding:10px;border:0;border-right:2px solid;background:#eee4c4;cursor:pointer;text-align:left}.step.on{background:#ef7cad}.step.lock{opacity:.4}.screen{display:none;padding:18px}.screen.on{display:block}.card,.notice,.world,.section{border:2px solid;background:#fff;padding:11px}.notice{background:#f7f0ce}.metrics{grid-template-columns:repeat(4,1fr);margin:12px 0}.worlds{grid-template-columns:repeat(3,1fr)}.world{cursor:pointer;min-height:230px;position:relative}.world.sel{outline:4px solid #ef7cad;background:#fff5fa}.score{float:right;background:#ef7cad;border:2px solid;padding:4px;font-weight:900}.cat{display:inline-block;background:#f4edcf;border:2px solid;padding:3px 5px;margin:0 0 7px;font-size:11px;font-weight:900}.actions,.navline,.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.navline{margin:0 0 14px}.tabs{display:flex;border-bottom:3px solid;margin-top:14px;overflow:auto}.tab{border:0;border-right:2px solid;padding:9px;font-weight:bold;cursor:pointer;white-space:nowrap}.tab.on{background:#ef7cad}.pane{display:none;padding-top:12px}.pane.on{display:block}.wire{display:grid;gap:8px}.req{border-left:8px solid #8e1438}.opt{border-left:8px solid #466b8f}.src{border-left:8px solid #ef7cad;background:#fff5fa}.omit{border-left:8px solid #777;background:#eee}.mono{white-space:pre-wrap;background:#17151a;color:#f4edcf;padding:12px;border:2px solid;font:13px/1.5 monospace;max-height:420px;overflow:auto}.small{font-size:12px;color:#62585c}.status{font-size:12px;margin-top:8px}.filter{border:2px solid;background:#fff;padding:6px 8px;cursor:pointer;font-weight:bold}.filter.on{background:#ef7cad}.world p{line-height:1.35}.muted{color:#62585c}@media(max-width:850px){.layout,.metrics,.worlds,.two{grid-template-columns:1fr}.side{position:static}.top{flex-direction:column}.steps{grid-template-columns:1fr 1fr}}
-</style></head><body><div class="app"><div class="top"><div class="brand">✦ Rock On Ruby <span class="ey">Email Creative Director</span></div><div class="tag">Email only · Sunlo world library</div></div><div class="layout"><aside class="panel side"><div class="ey">Email brief</div><h2>What are we sending?</h2><label>Product or collection</label><input id="product" placeholder="e.g. Leopard print backpack in two sizes"><label>What is genuinely interesting?</label><textarea id="story" placeholder="e.g. New size, real origin story, customer problem or useful feature"></textarea><div class="row"><div><label>Objective</label><select id="objective"><option>Conversion</option><option>AOV</option><option>Launch awareness</option><option>Product education</option><option>Founder story</option><option>Urgency</option><option>Engagement</option><option>Re-engagement</option></select></div><div><label>Length</label><select id="length"><option>Short</option><option>Medium</option><option>Long only if justified</option></select></div></div><label>Offer or urgency</label><input id="offer" placeholder="e.g. Limited first run, free gift, buy 2 get 10% off"><label>Product link</label><input id="link" placeholder="https://rockonruby.co.uk/..."><label>Assets available</label><div class="checks"><label class="check"><input type="checkbox" value="product photos"> Product</label><label class="check"><input type="checkbox" value="lifestyle photos"> Lifestyle</label><label class="check"><input type="checkbox" value="founder content"> Founder</label><label class="check"><input type="checkbox" value="reviews"> Reviews</label></div><label>Idea already in your head <span class="small">(optional)</span></label><textarea id="spark" placeholder="e.g. I picture it as an old catalogue page. Develop it, don't just repeat it."></textarea><label>Creative appetite</label><select id="appetite"><option>Commercial, but not boring</option><option>Keep it straightforward</option><option>Push the design world</option></select><button class="btn primary" id="go">Design the email →</button><label>Sunlo world library CSV <span class="small">(optional)</span></label><input id="csvFile" type="file" accept=".csv,text/csv"><div class="status" id="libStatus">Loading world library…</div></aside><main class="panel"><div class="steps"><button class="step on" data-step="1">1 Brief</button><button class="step lock" data-step="2">2 Diagnosis</button><button class="step lock" data-step="3">3 World</button><button class="step lock" data-step="4">4 Blueprint</button></div><section class="screen on" id="s1"><h2>An email designer, not a campaign operating system.</h2><div class="notice"><b>Core rule:</b> source material is not mandatory customer-facing copy. The job is to build a clean, mobile-first, conversion-led email using the best-fitting design world. Upload the Sunlo CSV once and it will save the full library in this browser.</div></section><section class="screen" id="s2"><div class="navline"><button class="btn" onclick="show(1)">← Edit brief</button></div><h2 id="dt"></h2><div class="metrics"><div class="card"><div class="ey">Format</div><h3 id="fmt"></h3></div><div class="card"><div class="ey">Length</div><h3 id="secs"></h3></div><div class="card"><div class="ey">Balance</div><h3 id="bal"></h3></div><div class="card"><div class="ey">CTA</div><h3 id="cta"></h3></div></div><div class="two"><div class="card src"><h3>What the brief gives us</h3><p id="storyUse"></p><h3>How your idea is being used</h3><p id="sparkUse"></p></div><div class="card"><h3>Primary selling angle</h3><p id="angle"></p><h3>Must communicate</h3><div id="must"></div></div></div><button class="btn blue" id="worldBtn">Choose the world →</button></section><section class="screen" id="s3"><div class="navline"><button class="btn" onclick="show(1)">← Brief</button><button class="btn" onclick="show(2)">← Diagnosis</button></div><h2>Choose the design world</h2><p class="small" id="worldIntro">Showing strongest matches from the Sunlo/ROR world library.</p><div class="filters" id="filters"></div><div class="worlds" id="worlds"></div><button class="btn blue" id="build">Build blueprint →</button></section><section class="screen" id="s4"><div class="navline"><button class="btn" onclick="show(1)">← Brief</button><button class="btn" onclick="show(2)">← Diagnosis</button><button class="btn" onclick="show(3)">← World</button></div><h2 id="bt"></h2><div class="tabs"><button class="tab on" data-p="blueprint">Blueprint</button><button class="tab" data-p="rules">World rules</button><button class="tab" data-p="hero">Hero prompt</button><button class="tab" data-p="exports">Exports</button></div><div class="pane on" id="blueprint"></div><div class="pane" id="rules"></div><div class="pane" id="hero"></div><div class="pane" id="exports"></div></section></main></div></div><script>
-const FALLBACK=[
-{category:"ROR Core",idea:"90s Catalogue",description:"A nostalgic catalogue-page email with product tiles, circles and page codes.",whyItWorks:"Best for ranges, colourways and product comparisons.",ecomTieIn:"Use for launches where customers need to choose a colour, size or product type.",suggestedCta:"CIRCLE YOUR FAVOURITE",heroImagePrompt:"Create a portrait ecommerce email hero image in a 90s British catalogue style, product-first, clean grid, hand-drawn circle, warm cream paper, Rock On Ruby red and pink accents.",keywords:"colour range catalogue argos aov products"},
-{category:"ROR Core",idea:"Magazine Editorial",description:"A polished editorial email with big headline and confident product photography.",whyItWorks:"Feels premium and keeps the email spacious.",ecomTieIn:"Use when imagery is strong and copy should be minimal.",suggestedCta:"SHOP THE EDIT",heroImagePrompt:"Create a portrait ecommerce email hero image in a stylish magazine editorial layout, oversized serif headline, one strong product image, warm cream, ruby red and hot pink accents.",keywords:"premium editorial fashion lifestyle clean"},
-{category:"ROR Core",idea:"Messenger Chat",description:"A chat-inspired email for a real line, quote or founder conversation.",whyItWorks:"Turns a story into a quick human moment.",ecomTieIn:"Use when the product has a genuine quote, origin story or founder detail.",suggestedCta:"OPEN THE MESSAGE",heroImagePrompt:"Create a portrait ecommerce email hero image inspired by nostalgic messenger chat, readable short bubbles, product card, warm cream and Rock On Ruby colours.",keywords:"founder quote story graham holly conversation chat message"},
-{category:"ROR Core",idea:"Field Guide",description:"A playful specimen/field-guide world for animal print or nature-adjacent products.",whyItWorks:"Makes product details feel entertaining without losing utility.",ecomTieIn:"Use for leopard, floral, nature, outdoors, travel or size-comparison launches.",suggestedCta:"SPOT THE STYLE",heroImagePrompt:"Create a portrait ecommerce email hero in a witty vintage field-guide style, product as specimen, habitat notes, clear product visibility, warm cream paper and Rock On Ruby accents.",keywords:"leopard animal print jungle nature backpack bag field guide"}
-];
-let LIB=[...FALLBACK], ws=[],sel=0,d={},latest=1,activeCat="Top matches";const $=x=>document.getElementById(x),v=x=>$(x).value.trim(),esc=s=>(s||"").replace(/[&<>]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[m]));
-function words(s){return (s||"").toLowerCase().match(/[a-z0-9']+/g)||[]}
-function enrich(rows){return rows.filter(x=>x.idea).map(x=>{let t=[x.category,x.idea,x.description,x.whyItWorks,x.ecomTieIn,x.suggestedCta].join(" ").toLowerCase();let freq={},stop=new Set("the and for with that this from into using use your you its it's email ecommerce product products brand a an of to in on as by is are be or it why works create frame make can".split(" "));words(t).forEach(w=>{if(w.length>2&&!stop.has(w))freq[w]=(freq[w]||0)+1});x.keywords=Object.entries(freq).sort((a,b)=>b[1]-a[1]).slice(0,18).map(x=>x[0]).join(" ");return x})}
-function csvParse(text){let rows=[],row=[],cell="",q=false;for(let i=0;i<text.length;i++){let c=text[i],n=text[i+1];if(c=='"'&&q&&n=='"'){cell+='"';i++}else if(c=='"'){q=!q}else if(c==","&&!q){row.push(cell);cell=""}else if((c=="\n"||c=="\r")&&!q){if(c=="\r"&&n=="\n")i++;row.push(cell);if(row.some(x=>x.trim()))rows.push(row);row=[];cell=""}else cell+=c}row.push(cell);if(row.some(x=>x.trim()))rows.push(row);let h=rows.shift().map(x=>x.trim());return rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]||"").trim()]))) }
-function setSunloIdeas(rows,source){let ideas=enrich(rows);LIB=[...FALLBACK,...ideas];localStorage.setItem("sunloIdeas",JSON.stringify(ideas));$("libStatus").textContent=`World library loaded: ${ideas.length} Sunlo ideas + ROR core (${source}).`}
-let saved=localStorage.getItem("sunloIdeas");if(saved){try{setSunloIdeas(JSON.parse(saved),"saved browser data")}catch(e){localStorage.removeItem("sunloIdeas")}}
-fetch("data/sunlo-ideas.json").then(r=>r.json()).then(j=>{
-  const rows = Array.isArray(j) ? j : (j.ideas || []);
-  if(!saved && rows.length){
-    setSunloIdeas(rows, Array.isArray(j) ? "repo data" : (j.status==="full_import" ? "repo data" : "repo starter slice"));
-  }
-}).catch(e=>{
-  if(!saved)$("libStatus").textContent="Using built-in ROR core worlds only. Repository world file could not be loaded.";
-});
-$("csvFile").addEventListener("change",e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{setSunloIdeas(csvParse(r.result),"uploaded CSV")}catch(err){alert("Could not read that CSV. Check the file format.")}};r.readAsText(f)});
-function show(n){if(n>latest)return;document.querySelectorAll(".screen").forEach(x=>x.classList.remove("on"));$("s"+n).classList.add("on");document.querySelectorAll(".step").forEach((x,i)=>x.classList.toggle("on",i===n-1));document.querySelectorAll(".step").forEach((x,i)=>x.classList.toggle("lock",i+1>latest))}
-document.querySelectorAll(".step").forEach(b=>b.onclick=()=>show(+b.dataset.step));
-function briefText(){return [v("product"),v("story"),v("spark"),v("objective"),v("appetite"),v("offer")].join(" ").toLowerCase()}
-function calcScore(item){let text=briefText(), bag=words([item.category,item.idea,item.description,item.whyItWorks,item.ecomTieIn,item.suggestedCta,item.keywords].join(" "));let set=new Set(words(text));let score=42, hits=[];bag.forEach(w=>{if(w.length>2&&set.has(w)){score+=3;if(hits.length<5)hits.push(w)}});let o=v("objective");let i=(item.idea+" "+item.category+" "+item.description+" "+item.ecomTieIn).toLowerCase();if(o==="AOV"&&/catalogue|listing|shop|amazon|bundle|range|cart|basket/.test(i))score+=14;if(o==="Product education"&&/listing|manual|guide|explainer|search|how|spec|review/.test(i))score+=14;if(o==="Founder story"&&/chat|message|diary|story|quote|conversation|journal/.test(i))score+=14;if(o==="Engagement"&&/quiz|game|meme|social|snap|tiktok|poll|challenge/.test(i))score+=12;if(o==="Urgency"&&/news|alert|broadcast|ticker|countdown|boarding|ceefax/.test(i))score+=10;if(v("appetite")==="Keep it straightforward"&&/listing|catalogue|magazine|manual|search/.test(i))score+=8;if(v("appetite")==="Push the design world"&&/game|arcade|meme|retro|film|tv|snap|tiktok|wrapped/.test(i))score+=8;if(v("spark")&&i.includes(words(v("spark"))[0]||"zzzzz"))score+=10;return {...item,score:Math.min(score,98),hits:hits.length?hits.join(", "):"general fit"}}
-function analyse(){if(!v("product"))return alert("Add a product first");let o=v("objective"),story=v("story"),spark=v("spark"),assets=[...document.querySelectorAll(".check input:checked")].map(x=>x.value);d={fmt:o==="AOV"?"Product pairing email":o==="Founder story"?"Founder-led launch":o==="Product education"?"Product explainer":o==="Urgency"?"Urgency-led email":"Product-led launch",secs:v("length")==="Medium"?"5 sections":"4 sections",bal:o==="Product education"?"60% imagery / 40% copy":"70% imagery / 30% copy",cta:o==="AOV"?"Range CTA + product links":"One primary CTA, repeated once",story:story?`Use “${story.slice(0,190)}${story.length>190?"…":""}” to shape the hook, hierarchy and optional proof section. Do not paste it in literally.`:"No product truth supplied: stay product-led and do not invent a story.",spark:spark?`Treat “${spark.slice(0,190)}${spark.length>190?"…":""}” as a starting point. Improve, challenge or replace it if another route better serves the email objective.`:"No route supplied: independently recommend the strongest world.",angle:story?"Translate the genuine detail into one clear reason to buy.":"Lead with the clearest product benefit.",must:[v("product"),v("offer")||"A truthful reason to act",story?"The useful truth from the interesting-detail field":"A clear product benefit",spark?"A considered response to the supplied idea":"An independently originated visual route",assets.join(", ")||"Approved product imagery"]};ws=LIB.map(calcScore).sort((a,b)=>b.score-a.score);activeCat="Top matches";$("dt").textContent="Strongest email shape for "+v("product");$("fmt").textContent=d.fmt;$("secs").textContent=d.secs;$("bal").textContent=d.bal;$("cta").textContent=d.cta;$("storyUse").textContent=d.story;$("sparkUse").textContent=d.spark;$("angle").textContent=d.angle;$("must").innerHTML="<ul>"+d.must.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>";latest=Math.max(latest,2);show(2)}
-function renderFilters(){let cats=["Top matches",...Array.from(new Set(ws.map(w=>w.category))).slice(0,10)];$("filters").innerHTML=cats.map(c=>`<button class="filter ${c===activeCat?"on":""}" onclick="activeCat='${esc(c)}';renderWorlds()">${esc(c)}</button>`).join("")}
-function currentList(){let list=activeCat==="Top matches"?ws:ws.filter(w=>w.category===activeCat).sort((a,b)=>b.score-a.score);return list.slice(0,12)}
-function renderWorlds(){renderFilters();let list=currentList();$("worlds").innerHTML=list.map((w,i)=>`<div class="world ${i===sel&&activeCat==='Top matches'?"sel":""}" onclick="chooseWorld('${esc(w.idea)}')"><span class="score">${w.score}%</span><span class="cat">${esc(w.category)}</span><h3>${esc(w.idea)}</h3><p>${esc(w.description||"")}</p><p class="small"><b>Why:</b> ${esc((w.whyItWorks||w.hits||"").slice(0,160))}</p><p class="small"><b>CTA:</b> ${esc(w.suggestedCta||"SHOP NOW")}</p></div>`).join("")}
-function chooseWorld(name){let idx=ws.findIndex(w=>w.idea===name);if(idx>-1){let picked=ws[idx];ws.splice(idx,1);ws.unshift(picked);sel=0;activeCat="Top matches";renderWorlds()}}
-function build(){let w=ws[sel],story=v("story"),spark=v("spark"),offer=v("offer")||"State the strongest truthful reason to act";$("bt").textContent=`A restrained ${d.secs.toLowerCase()} ${w.idea} email for ${v("product")}`;$("blueprint").innerHTML=`<div class="wire"><div class="section req"><b>REQUIRED · HERO</b><h3>One promise, one image, one CTA</h3><p>Use the ${esc(w.idea)} world as a visual wrapper, not an excuse to over-write. Hero copy: 20–35 words max.</p></div>${story?`<div class="section opt src"><b>OPTIONAL · PRODUCT TRUTH</b><p>${esc(story)}</p><small>Reduce to the shortest version that adds desire or belief.</small></div>`:""}${spark?`<div class="section opt src"><b>CREATIVE IDEA TO DEVELOP</b><p>${esc(spark)}</p><small>Keep the strongest part; improve or challenge the execution.</small></div>`:""}<div class="section req"><b>REQUIRED · PRODUCT BLOCK</b><p>Show product, variants, fit, use-case or useful details. Make links obvious.</p></div><div class="section req"><b>REQUIRED · FINAL ACTION</b><h3>${esc(offer)}</h3><p>Repeat the main CTA once.</p></div><div class="section omit"><b>OMIT</b><p>Repeated explanations, long copy, and more than two themed devices.</p></div></div>`;$("rules").innerHTML=`<div class="two"><div class="card"><h3>${esc(w.idea)}</h3><p>${esc(w.description)}</p><h3>Why it works</h3><p>${esc(w.whyItWorks)}</p></div><div class="card"><h3>Ecommerce translation</h3><p>${esc(w.ecomTieIn)}</p><h3>Suggested CTA treatment</h3><p>${esc(w.suggestedCta||"SHOP NOW")}</p></div></div>`;$("hero").innerHTML=`<div class="mono">${esc(w.heroImagePrompt||"Create a product-first Rock On Ruby email hero image. Preserve negative space and keep the product commercially clear.")}</div>`;let master=`Act as a senior ecommerce email designer for Rock On Ruby.\n\nPRODUCT: ${v("product")}\nOBJECTIVE: ${v("objective")}\nEMAIL FORMAT: ${d.fmt}\nLENGTH: ${d.secs}\nVISUAL BALANCE: ${d.bal}\nPRODUCT TRUTH / INTERESTING DETAIL:\n${story||"None supplied. Do not invent one."}\n\nIDEA ALREADY IN MY HEAD:\n${spark||"None supplied. Recommend independently."}\n\nCHOSEN WORLD: ${w.idea}\nCATEGORY: ${w.category}\nWHY THIS WORLD WORKS:\n${w.whyItWorks}\n\nECOMMERCE TRANSLATION:\n${w.ecomTieIn}\n\nSUGGESTED CTA:\n${w.suggestedCta||"SHOP NOW"}\n\nHERO IMAGE PROMPT TO USE OR ADAPT:\n${w.heroImagePrompt||"Create a product-first email hero image for Rock On Ruby."}\n\nOFFER/URGENCY: ${offer}\nPRODUCT LINK: ${v("link")||"Insert product link."}\n\nRULES:\nUse this as design intelligence, not mandatory customer-facing copy.\nBuild a clean, mobile-first, conversion-led email.\nDo not include every idea or decorative device.\nKeep customer-facing copy concise.\nReturn the wireframe first, then concise copy.\nDo not create HTML until the wireframe is approved.`;$("exports").innerHTML=`<div class="actions"><button class="btn blue" onclick="copyText('master')">Copy master email prompt</button><button class="btn" onclick="copyText('image')">Copy hero image prompt</button><button class="btn pink" onclick="openChat()">Copy + open ChatGPT</button></div><h3>Master email prompt</h3><div class="mono" id="master">${esc(master)}</div><h3>Hero image prompt</h3><div class="mono" id="image">${esc(w.heroImagePrompt||"Create a product-first Rock On Ruby email hero image.")}</div>`;latest=Math.max(latest,4);show(4)}
-function copyText(id){navigator.clipboard.writeText($(id).innerText)}
-function openChat(){copyText("master");window.open("https://chatgpt.com/","_blank")}
-$("go").onclick=analyse;$("worldBtn").onclick=()=>{latest=Math.max(latest,3);renderWorlds();show(3)};$("build").onclick=build;document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));document.querySelectorAll(".pane").forEach(x=>x.classList.remove("on"));t.classList.add("on");$(t.dataset.p).classList.add("on")});
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ROR Email Creative Director</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#f4edcf;color:#21181c;font:14px Arial}
+    .app{max-width:1320px;margin:auto;padding:18px}
+    .top{display:flex;justify-content:space-between;border-bottom:3px solid;padding:12px 0;gap:12px}
+    .brand,h2,h3{font-family:Georgia}
+    .brand{font-size:28px;font-weight:bold}
+    .tag,.ey,.btn,.step{font-weight:900;text-transform:uppercase}
+    .tag{background:#ef7cad;border:2px solid;padding:8px}
+    .layout{display:grid;grid-template-columns:360px 1fr;gap:16px;margin-top:16px}
+    .panel{background:#fffaf1;border:3px solid;box-shadow:6px 6px #0002}
+    .side{padding:16px;position:sticky;top:12px;height:max-content;max-height:calc(100vh - 24px);overflow:auto}
+    h2{font-size:30px;margin:4px 0 10px;line-height:1}
+    h3{line-height:1.1}
+    .ey{font-size:11px;letter-spacing:.12em}
+    label{display:block;font-weight:900;margin:11px 0 5px}
+    input,textarea,select{width:100%;padding:9px;border:2px solid;background:#fff}
+    textarea{min-height:76px}
+    .row,.two,.worlds,.metrics{display:grid;gap:8px}
+    .row,.two{grid-template-columns:1fr 1fr}
+    .checks{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+    .check{border:2px solid;padding:7px;font-weight:bold}
+    .check input{width:auto}
+    .btn{border:3px solid;padding:10px;background:#fff;box-shadow:4px 4px #21181c;cursor:pointer}
+    .primary{width:100%;background:#8e1438;color:#fff;margin-top:12px}
+    .blue{background:#466b8f;color:#fff}
+    .pink{background:#ef7cad}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:3px solid}
+    .step{padding:10px;border:0;border-right:2px solid;background:#eee4c4;cursor:pointer;text-align:left}
+    .step.on{background:#ef7cad}
+    .step.lock{opacity:.4}
+    .screen{display:none;padding:18px}
+    .screen.on{display:block}
+    .card,.notice,.world,.section{border:2px solid;background:#fff;padding:11px}
+    .notice{background:#f7f0ce}
+    .metrics{grid-template-columns:repeat(5,1fr);margin:12px 0}
+    .worlds{grid-template-columns:repeat(3,1fr)}
+    .world{cursor:pointer;min-height:230px;position:relative}
+    .world.sel{outline:4px solid #ef7cad;background:#fff5fa}
+    .score{float:right;background:#ef7cad;border:2px solid;padding:4px;font-weight:900}
+    .cat{display:inline-block;background:#f4edcf;border:2px solid;padding:3px 5px;margin:0 0 7px;font-size:11px;font-weight:900}
+    .actions,.navline,.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .navline{margin:0 0 14px}
+    .tabs{display:flex;border-bottom:3px solid;margin-top:14px;overflow:auto}
+    .tab{border:0;border-right:2px solid;padding:9px;font-weight:bold;cursor:pointer;white-space:nowrap}
+    .tab.on{background:#ef7cad}
+    .pane{display:none;padding-top:12px}
+    .pane.on{display:block}
+    .wire{display:grid;gap:8px}
+    .req{border-left:8px solid #8e1438}
+    .opt{border-left:8px solid #466b8f}
+    .src{border-left:8px solid #ef7cad;background:#fff5fa}
+    .omit{border-left:8px solid #777;background:#eee}
+    .mono{white-space:pre-wrap;background:#17151a;color:#f4edcf;padding:12px;border:2px solid;font:13px/1.5 monospace;max-height:420px;overflow:auto}
+    .small{font-size:12px;color:#62585c}
+    .status{font-size:12px;margin-top:8px}
+    .filter{border:2px solid;background:#fff;padding:6px 8px;cursor:pointer;font-weight:bold}
+    .filter.on{background:#ef7cad}
+    .world p{line-height:1.35}
+    .muted{color:#62585c}
+    ul{padding-left:20px}
+    @media(max-width:950px){.layout,.metrics,.worlds,.two{grid-template-columns:1fr}.side{position:static;max-height:none}.top{flex-direction:column}.steps{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="top">
+      <div class="brand">Rock On Ruby <span class="ey">Email Creative Director</span></div>
+      <div class="tag">Email type + Sunlo world library</div>
+    </div>
+    <div class="layout">
+      <aside class="panel side">
+        <div class="ey">Email brief</div>
+        <h2>What are we sending?</h2>
+        <label>Product or collection</label>
+        <input id="product" placeholder="e.g. Leopard print backpack in two sizes">
+        <label>Email type</label>
+        <select id="emailType"></select>
+        <label>What is genuinely interesting?</label>
+        <textarea id="story" placeholder="e.g. New size, real origin story, customer problem or useful feature"></textarea>
+        <div class="row">
+          <div>
+            <label>Objective</label>
+            <select id="objective">
+              <option>Conversion</option>
+              <option>AOV</option>
+              <option>Launch awareness</option>
+              <option>Product education</option>
+              <option>Founder story</option>
+              <option>Urgency</option>
+              <option>Engagement</option>
+              <option>Re-engagement</option>
+            </select>
+          </div>
+          <div>
+            <label>Length</label>
+            <select id="length">
+              <option>Short</option>
+              <option>Medium</option>
+              <option>Long only if justified</option>
+            </select>
+          </div>
+        </div>
+        <label>Offer or urgency</label>
+        <input id="offer" placeholder="e.g. Limited first run, free gift, buy 2 get 10% off">
+        <label>Product link</label>
+        <input id="link" placeholder="https://rockonruby.co.uk/...">
+        <label>Assets available</label>
+        <div class="checks">
+          <label class="check"><input type="checkbox" value="product photos"> Product</label>
+          <label class="check"><input type="checkbox" value="lifestyle photos"> Lifestyle</label>
+          <label class="check"><input type="checkbox" value="founder content"> Founder</label>
+          <label class="check"><input type="checkbox" value="reviews"> Reviews</label>
+        </div>
+        <label>Idea already in your head <span class="small">(optional)</span></label>
+        <textarea id="spark" placeholder="e.g. I picture it as an old catalogue page. Develop it, don't just repeat it."></textarea>
+        <label>Creative appetite</label>
+        <select id="appetite">
+          <option>Commercial, but not boring</option>
+          <option>Keep it straightforward</option>
+          <option>Push the design world</option>
+        </select>
+        <button class="btn primary" id="go">Design the email -&gt;</button>
+        <label>Sunlo world library CSV <span class="small">(optional)</span></label>
+        <input id="csvFile" type="file" accept=".csv,text/csv">
+        <div class="status" id="libStatus">Loading world library...</div>
+      </aside>
+      <main class="panel">
+        <div class="steps">
+          <button class="step on" data-step="1">1 Brief</button>
+          <button class="step lock" data-step="2">2 Diagnosis</button>
+          <button class="step lock" data-step="3">3 World</button>
+          <button class="step lock" data-step="4">4 Blueprint</button>
+        </div>
+        <section class="screen on" id="s1">
+          <h2>An email designer, not a campaign operating system.</h2>
+          <div class="notice"><b>Core rule:</b> pick the campaign type first, then pick the design world. The email type controls structure and selling logic. The design world controls the visual wrapper.</div>
+        </section>
+        <section class="screen" id="s2">
+          <div class="navline"><button class="btn" onclick="show(1)">&lt;- Edit brief</button></div>
+          <h2 id="dt"></h2>
+          <div class="metrics">
+            <div class="card"><div class="ey">Type</div><h3 id="typeMetric"></h3></div>
+            <div class="card"><div class="ey">Format</div><h3 id="fmt"></h3></div>
+            <div class="card"><div class="ey">Length</div><h3 id="secs"></h3></div>
+            <div class="card"><div class="ey">Balance</div><h3 id="bal"></h3></div>
+            <div class="card"><div class="ey">CTA</div><h3 id="cta"></h3></div>
+          </div>
+          <div class="two">
+            <div class="card src">
+              <h3>What the brief gives us</h3>
+              <p id="storyUse"></p>
+              <h3>How your idea is being used</h3>
+              <p id="sparkUse"></p>
+            </div>
+            <div class="card">
+              <h3>Primary selling angle</h3>
+              <p id="angle"></p>
+              <h3>Must communicate</h3>
+              <div id="must"></div>
+            </div>
+          </div>
+          <div class="card opt" style="margin-top:8px">
+            <h3 id="typeTitle"></h3>
+            <p id="typePurpose"></p>
+            <div id="typeSections"></div>
+          </div>
+          <button class="btn blue" id="worldBtn">Choose the world -&gt;</button>
+        </section>
+        <section class="screen" id="s3">
+          <div class="navline">
+            <button class="btn" onclick="show(1)">&lt;- Brief</button>
+            <button class="btn" onclick="show(2)">&lt;- Diagnosis</button>
+          </div>
+          <h2>Choose the design world</h2>
+          <p class="small" id="worldIntro">Showing strongest matches from the Sunlo/ROR world library.</p>
+          <div class="filters" id="filters"></div>
+          <div class="worlds" id="worlds"></div>
+          <button class="btn blue" id="build">Build blueprint -&gt;</button>
+        </section>
+        <section class="screen" id="s4">
+          <div class="navline">
+            <button class="btn" onclick="show(1)">&lt;- Brief</button>
+            <button class="btn" onclick="show(2)">&lt;- Diagnosis</button>
+            <button class="btn" onclick="show(3)">&lt;- World</button>
+          </div>
+          <h2 id="bt"></h2>
+          <div class="tabs">
+            <button class="tab on" data-p="blueprint">Blueprint</button>
+            <button class="tab" data-p="typeRules">Email type</button>
+            <button class="tab" data-p="rules">World rules</button>
+            <button class="tab" data-p="hero">Hero prompt</button>
+            <button class="tab" data-p="exports">Exports</button>
+          </div>
+          <div class="pane on" id="blueprint"></div>
+          <div class="pane" id="typeRules"></div>
+          <div class="pane" id="rules"></div>
+          <div class="pane" id="hero"></div>
+          <div class="pane" id="exports"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script>
+    const EMAIL_TYPES=[
+      {name:"One Feature",objective:"Product education",purpose:"Sell one standout feature by making it instantly understandable and desirable.",bestFor:"Products with one genuine technical, emotional or practical advantage.",structure:["Hero names the single feature","Show the feature in use","Explain why it matters","Add proof or review","Close with one CTA"],visual:"Premium product-led hero, one close-up feature detail, calm spacing, one proof block.",keywords:"feature benefit focus detail spec proof product education"},
+      {name:"Us vs Them",objective:"Conversion",purpose:"Make the product choice feel obvious by comparing ROR with the old way, generic alternatives or a customer problem.",bestFor:"Products with clear convenience, quality, fit, price, comfort or personalisation advantages.",structure:["Hero frames the comparison","Two-column us/them proof","Product reason-to-believe","Objection answer","CTA"],visual:"Simple comparison cards, ticks/crosses, side-by-side product moments, clean mobile stacking.",keywords:"comparison versus alternative compare us them choice"},
+      {name:"Reviews & Testimonials",objective:"Conversion",purpose:"Let customer proof do the selling while keeping the product visible.",bestFor:"Products with strong reviews, UGC, press quotes or repeat-purchase proof.",structure:["Hero with proof-led headline","Top review or rating","Product cards tied to testimonials","Why customers love it","CTA"],visual:"Editorial review cards, star/rating details, product tiles, warm trustworthy layout.",keywords:"reviews testimonials proof rating social customer quote"},
+      {name:"What's Inside?",objective:"Product education",purpose:"Open up the product and make ingredients, materials, contents or hidden value easy to understand.",bestFor:"Bundles, kits, materials, ingredients, packaging, mystery boxes, product construction.",structure:["Hero reveals the contents","Inside-the-box or ingredient breakdown","Why each part matters","Value/quality proof","CTA"],visual:"Exploded product layout, labelled callouts, ingredient cards, clean product cutouts.",keywords:"inside contents ingredients materials kit unboxing breakdown"},
+      {name:"Back In Stock",objective:"Urgency",purpose:"Turn a restock into a direct reason to act before the item sells out again.",bestFor:"Popular products, limited restocks, waiting-list items and sold-out bestsellers.",structure:["Hero announces return","Product image and scarcity line","Why it sold out","Review/social proof","CTA repeated"],visual:"Bold restock hero, strong product image, limited availability bar, simple proof.",keywords:"back stock restock sold out returned urgency waitlist"},
+      {name:"How It's Made",objective:"Product education",purpose:"Make craftsmanship, process or product quality feel valuable and trustworthy.",bestFor:"Handmade products, custom items, technical products, materials, print/production stories.",structure:["Hero introduces the process","Step-by-step making story","Material or craft detail","Finished product reveal","CTA"],visual:"Behind-the-scenes photography, numbered steps, process details, final product hero.",keywords:"made process handmade craft behind scenes manufacturing steps"},
+      {name:"Sneak Peeks",objective:"Launch awareness",purpose:"Build anticipation by revealing enough to create desire without giving everything away.",bestFor:"Coming soon launches, new colourways, range expansions, waitlists and early access.",structure:["Hero teases the new thing","Blurred/partial reveal","What stays the same","What's different","Early access CTA"],visual:"Cropped product reveals, blurred teaser image, checklist of known benefits, reveal cards.",keywords:"sneak peek tease coming soon early access waitlist launch"},
+      {name:"One Benefit",objective:"Conversion",purpose:"Reduce the sale to one clear customer outcome rather than a list of features.",bestFor:"Products where the strongest reason to buy is emotional, practical or problem-solving.",structure:["Hero states the benefit","Show product creating that benefit","Support with 2-3 proof points","Product close","CTA"],visual:"Benefit-first headline, single product scene, minimal copy, benefit icons.",keywords:"benefit outcome problem solution clear simple"},
+      {name:"Recipes",objective:"Engagement",purpose:"Teach a useful way to use the product, making the email feel saveable rather than purely promotional.",bestFor:"Food, drink, beauty routines, outfit formulas, gifting formulas and styling ideas.",structure:["Hero introduces recipe/routine","Ingredients/tools/products","Steps","Finished result","Shop the recipe CTA"],visual:"Recipe card, ingredient blocks, step panels, lifestyle/product photography.",keywords:"recipe routine ingredients steps how to saveable"},
+      {name:"Bestsellers & Trending",objective:"AOV",purpose:"Use popularity to guide choice and turn a range into an easy shopping moment.",bestFor:"Collections, bundles, seasonal edits and products with sales/ranking proof.",structure:["Hero announces bestsellers","Top picks grid","Why each is trending","Bundle/cross-sell row","CTA"],visual:"Ranked product grid, bestselling badges, simple product cards, strong merchandising.",keywords:"bestsellers trending popular range collection grid aov"},
+      {name:"FAQs & Q&As",objective:"Product education",purpose:"Answer buying objections directly in a quick, skimmable format.",bestFor:"Products with common questions about fit, sizing, care, delivery, materials or use.",structure:["Hero frames the question","Q&A blocks","Recommended product answers","Objection killer","CTA"],visual:"Question bubbles, answer cards, expert/founder notes, product recommendation blocks.",keywords:"faq q&a questions answers objections guide help"},
+      {name:"Product Guides",objective:"Product education",purpose:"Help the customer choose the right product with structured advice.",bestFor:"Ranges, variants, sizes, colours, bundles and products that need a chooser.",structure:["Hero sets up the guide","Decision tree or chooser","Product recommendations","Comparison/detail cards","CTA"],visual:"Guide/quiz flow, decision paths, product cards, dark or editorial utility layout.",keywords:"product guide quiz chooser decision tree recommendation"},
+      {name:"Before & After",objective:"Conversion",purpose:"Make the transformation or improvement obvious with visual proof.",bestFor:"Beauty, home, styling, organisation, customisation, problem/solution products.",structure:["Hero promises transformation","Before/after proof","How product creates change","Review/proof","CTA"],visual:"Before-after rows, clean labels, clinical/editorial proof, transformation imagery.",keywords:"before after transformation proof result improvement"},
+      {name:"Myth vs Fact",objective:"Product education",purpose:"Challenge misconceptions and make the product feel smarter or more credible.",bestFor:"Products with misunderstood ingredients, quality claims, pricing, use cases or category myths.",structure:["Hero calls out the myth","Myth/fact comparison blocks","Product proof","Why it matters","CTA"],visual:"Punchy split panels, myth cards, fact cards, bold proof-led layout.",keywords:"myth fact misconception truth educate comparison"},
+      {name:"Sourcing",objective:"Product education",purpose:"Make ingredients, materials or suppliers feel premium, ethical or considered.",bestFor:"Ingredient-led, handmade, sustainable, premium material or provenance-led products.",structure:["Hero states sourcing promise","Origin/material map or story","Quality proof","Product benefit","CTA"],visual:"Map/origin details, ingredient closeups, premium editorial spacing, provenance notes.",keywords:"sourcing origin materials ingredients provenance quality ethical"},
+      {name:"Product Comparison",objective:"AOV",purpose:"Help customers choose between variants while naturally supporting upsell or cross-sell.",bestFor:"Multiple sizes, colours, bundles, tiers, products with different use cases.",structure:["Hero sets up the choice","Comparison table/cards","Best for labels","Recommended pick","CTA"],visual:"Clean comparison cards, variant swatches, best-for labels, product matrix.",keywords:"product comparison variants compare choose sizes colours bundle"},
+      {name:"Let's Talk Numbers",objective:"Conversion",purpose:"Use numbers, stats and measurable proof to make the product more credible.",bestFor:"Reviews, survey results, units sold, repeat rates, waitlists, clinical data, savings.",structure:["Hero leads with strongest number","Stats/proof panel","Product reason-to-believe","Customer quote","CTA"],visual:"Big numbers, stat cards, clean proof hierarchy, product beside metrics.",keywords:"numbers stats data proof percent survey results"}
+    ];
+    const FALLBACK=[
+      {category:"ROR Core",idea:"90s Catalogue",description:"A nostalgic catalogue-page email with product tiles, circles and page codes.",whyItWorks:"Best for ranges, colourways and product comparisons.",ecomTieIn:"Use for launches where customers need to choose a colour, size or product type.",suggestedCta:"CIRCLE YOUR FAVOURITE",heroImagePrompt:"Create a portrait ecommerce email hero image in a 90s British catalogue style, product-first, clean grid, hand-drawn circle, warm cream paper, Rock On Ruby red and pink accents.",keywords:"colour range catalogue argos aov products comparison product guide"},
+      {category:"ROR Core",idea:"Magazine Editorial",description:"A polished editorial email with big headline and confident product photography.",whyItWorks:"Feels premium and keeps the email spacious.",ecomTieIn:"Use when imagery is strong and copy should be minimal.",suggestedCta:"SHOP THE EDIT",heroImagePrompt:"Create a portrait ecommerce email hero image in a stylish magazine editorial layout, oversized serif headline, one strong product image, warm cream, ruby red and hot pink accents.",keywords:"premium editorial fashion lifestyle clean feature benefit bestseller"},
+      {category:"ROR Core",idea:"Messenger Chat",description:"A chat-inspired email for a real line, quote or founder conversation.",whyItWorks:"Turns a story into a quick human moment.",ecomTieIn:"Use when the product has a genuine quote, origin story or founder detail.",suggestedCta:"OPEN THE MESSAGE",heroImagePrompt:"Create a portrait ecommerce email hero image inspired by nostalgic messenger chat, readable short bubbles, product card, warm cream and Rock On Ruby colours.",keywords:"founder quote story graham holly conversation chat message faq q&a"},
+      {category:"ROR Core",idea:"Field Guide",description:"A playful specimen/field-guide world for animal print or nature-adjacent products.",whyItWorks:"Makes product details feel entertaining without losing utility.",ecomTieIn:"Use for leopard, floral, nature, outdoors, travel or size-comparison launches.",suggestedCta:"SPOT THE STYLE",heroImagePrompt:"Create a portrait ecommerce email hero in a witty vintage field-guide style, product as specimen, habitat notes, clear product visibility, warm cream paper and Rock On Ruby accents.",keywords:"leopard animal print jungle nature backpack bag field guide sourcing product guide"}
+    ];
+    let LIB=[...FALLBACK], ws=[], sel=0, d={}, latest=1, activeCat="Top matches";
+    const $=x=>document.getElementById(x);
+    const v=x=>$(x).value.trim();
+    const esc=s=>(s||"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+    function selectedType(){return EMAIL_TYPES.find(t=>t.name===v("emailType")) || EMAIL_TYPES[0]}
+    function words(s){return (s||"").toLowerCase().match(/[a-z0-9']+/g)||[]}
+    function renderTypePicker(){
+      $("emailType").innerHTML=EMAIL_TYPES.map(t=>`<option>${esc(t.name)}</option>`).join("");
+    }
+    function enrich(rows){
+      return rows.filter(x=>x.idea).map(x=>{
+        let t=[x.category,x.idea,x.description,x.whyItWorks,x.ecomTieIn,x.suggestedCta].join(" ").toLowerCase();
+        let freq={}, stop=new Set("the and for with that this from into using use your you its it's email ecommerce product products brand a an of to in on as by is are be or it why works create frame make can".split(" "));
+        words(t).forEach(w=>{if(w.length>2&&!stop.has(w))freq[w]=(freq[w]||0)+1});
+        x.keywords=Object.entries(freq).sort((a,b)=>b[1]-a[1]).slice(0,18).map(x=>x[0]).join(" ");
+        return x;
+      });
+    }
+    function csvParse(text){
+      let rows=[],row=[],cell="",q=false;
+      for(let i=0;i<text.length;i++){
+        let c=text[i],n=text[i+1];
+        if(c=='"'&&q&&n=='"'){cell+='"';i++}
+        else if(c=='"'){q=!q}
+        else if(c===","&&!q){row.push(cell);cell=""}
+        else if((c==="\n"||c==="\r")&&!q){if(c==="\r"&&n==="\n")i++;row.push(cell);if(row.some(x=>x.trim()))rows.push(row);row=[];cell=""}
+        else cell+=c;
+      }
+      row.push(cell);
+      if(row.some(x=>x.trim()))rows.push(row);
+      let h=rows.shift().map(x=>x.trim());
+      return rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]||"").trim()])));
+    }
+    function setSunloIdeas(rows,source){
+      let ideas=enrich(rows);
+      LIB=[...FALLBACK,...ideas];
+      localStorage.setItem("sunloIdeas",JSON.stringify(ideas));
+      $("libStatus").textContent=`World library loaded: ${ideas.length} Sunlo ideas + ROR core (${source}).`;
+    }
+    renderTypePicker();
+    let saved=localStorage.getItem("sunloIdeas");
+    if(saved){try{setSunloIdeas(JSON.parse(saved),"saved browser data")}catch(e){localStorage.removeItem("sunloIdeas")}}
+    fetch("data/sunlo-ideas.json").then(r=>r.json()).then(j=>{const rows=Array.isArray(j)?j:(j.ideas||[]);if(!saved&&rows.length)setSunloIdeas(rows,Array.isArray(j)?"repo data":(j.status==="full_import"?"repo data":"repo starter slice"))}).catch(e=>{if(!saved)$("libStatus").textContent="Using built-in ROR core worlds only. Repository world file could not be loaded."});
+    $("csvFile").addEventListener("change",e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{setSunloIdeas(csvParse(r.result),"uploaded CSV")}catch(err){alert("Could not read that CSV. Check the file format.")}};r.readAsText(f)});
+    function show(n){
+      if(n>latest)return;
+      document.querySelectorAll(".screen").forEach(x=>x.classList.remove("on"));
+      $("s"+n).classList.add("on");
+      document.querySelectorAll(".step").forEach((x,i)=>x.classList.toggle("on",i===n-1));
+      document.querySelectorAll(".step").forEach((x,i)=>x.classList.toggle("lock",i+1>latest));
+    }
+    document.querySelectorAll(".step").forEach(b=>b.onclick=()=>show(+b.dataset.step));
+    function briefText(){let t=selectedType();return [v("product"),v("story"),v("spark"),v("objective"),v("appetite"),v("offer"),t.name,t.keywords,t.visual,t.bestFor].join(" ").toLowerCase()}
+    function calcScore(item){
+      let text=briefText(), bag=words([item.category,item.idea,item.description,item.whyItWorks,item.ecomTieIn,item.suggestedCta,item.keywords].join(" "));
+      let set=new Set(words(text)), score=42, hits=[];
+      bag.forEach(w=>{if(w.length>2&&set.has(w)){score+=3;if(hits.length<5)hits.push(w)}});
+      let o=selectedType().objective || v("objective");
+      let i=(item.idea+" "+item.category+" "+item.description+" "+item.ecomTieIn).toLowerCase();
+      if(o==="AOV"&&/catalogue|listing|shop|amazon|bundle|range|cart|basket|comparison|grid/.test(i))score+=14;
+      if(o==="Product education"&&/listing|manual|guide|explainer|search|how|spec|review|field|diagram/.test(i))score+=14;
+      if(o==="Founder story"&&/chat|message|diary|story|quote|conversation|journal/.test(i))score+=14;
+      if(o==="Engagement"&&/quiz|game|meme|social|snap|tiktok|poll|challenge|recipe/.test(i))score+=12;
+      if(o==="Urgency"&&/news|alert|broadcast|ticker|countdown|boarding|ceefax|stock/.test(i))score+=10;
+      if(v("appetite")==="Keep it straightforward"&&/listing|catalogue|magazine|manual|search|guide/.test(i))score+=8;
+      if(v("appetite")==="Push the design world"&&/game|arcade|meme|retro|film|tv|snap|tiktok|wrapped/.test(i))score+=8;
+      if(v("spark")&&i.includes(words(v("spark"))[0]||"zzzzz"))score+=10;
+      return {...item,score:Math.min(score,98),hits:hits.length?hits.join(", "):"general fit"};
+    }
+    function analyse(){
+      if(!v("product"))return alert("Add a product first");
+      let type=selectedType(), o=v("objective"), story=v("story"), spark=v("spark"), assets=[...document.querySelectorAll(".check input:checked")].map(x=>x.value);
+      d={type,fmt:type.name+" email",secs:v("length")==="Medium"?"5 sections":"4 sections",bal:o==="Product education"||type.objective==="Product education"?"60% imagery / 40% copy":"70% imagery / 30% copy",cta:o==="AOV"||type.objective==="AOV"?"Range CTA + product links":"One primary CTA, repeated once",story:story?`Use "${story.slice(0,190)}${story.length>190?"...":""}" to shape the hook, hierarchy and optional proof section. Do not paste it in literally.`:"No product truth supplied: stay product-led and do not invent a story.",spark:spark?`Treat "${spark.slice(0,190)}${spark.length>190?"...":""}" as a starting point. Improve, challenge or replace it if another route better serves the email objective.`:"No route supplied: independently recommend the strongest world.",angle:story?`Use a ${type.name} structure to turn the genuine detail into one clear reason to buy.`:`Use a ${type.name} structure to make the clearest product benefit obvious.`,must:[v("product"),type.name+" structure",v("offer")||"A truthful reason to act",story?"The useful truth from the interesting-detail field":"A clear product benefit",spark?"A considered response to the supplied idea":"An independently originated visual route",assets.join(", ")||"Approved product imagery"]};
+      ws=LIB.map(calcScore).sort((a,b)=>b.score-a.score);
+      activeCat="Top matches";
+      $("dt").textContent="Strongest email shape for "+v("product");
+      $("typeMetric").textContent=type.name;
+      $("fmt").textContent=d.fmt;$("secs").textContent=d.secs;$("bal").textContent=d.bal;$("cta").textContent=d.cta;
+      $("storyUse").textContent=d.story;$("sparkUse").textContent=d.spark;$("angle").textContent=d.angle;
+      $("must").innerHTML="<ul>"+d.must.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>";
+      $("typeTitle").textContent=type.name+" campaign logic";
+      $("typePurpose").textContent=type.purpose+" Best for: "+type.bestFor;
+      $("typeSections").innerHTML="<ol>"+type.structure.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ol>";
+      latest=Math.max(latest,2);show(2);
+    }
+    function renderFilters(){let cats=["Top matches",...Array.from(new Set(ws.map(w=>w.category))).slice(0,10)];$("filters").innerHTML=cats.map(c=>`<button class="filter ${c===activeCat?"on":""}" onclick="activeCat='${esc(c)}';renderWorlds()">${esc(c)}</button>`).join("")}
+    function currentList(){let list=activeCat==="Top matches"?ws:ws.filter(w=>w.category===activeCat).sort((a,b)=>b.score-a.score);return list.slice(0,12)}
+    function renderWorlds(){renderFilters();let list=currentList();$("worlds").innerHTML=list.map((w,i)=>`<div class="world ${i===sel&&activeCat==='Top matches'?"sel":""}" onclick="chooseWorld('${esc(w.idea)}')"><span class="score">${w.score}%</span><span class="cat">${esc(w.category)}</span><h3>${esc(w.idea)}</h3><p>${esc(w.description||"")}</p><p class="small"><b>Why:</b> ${esc((w.whyItWorks||w.hits||"").slice(0,160))}</p><p class="small"><b>CTA:</b> ${esc(w.suggestedCta||"SHOP NOW")}</p></div>`).join("")}
+    function chooseWorld(name){let idx=ws.findIndex(w=>w.idea===name);if(idx>-1){let picked=ws[idx];ws.splice(idx,1);ws.unshift(picked);sel=0;activeCat="Top matches";renderWorlds()}}
+    function sectionBlocks(type,story,spark,offer,w){
+      let blocks=[`<div class="section req"><b>REQUIRED - HERO</b><h3>${esc(type.structure[0])}</h3><p>Use the ${esc(type.name)} structure first. Use the ${esc(w.idea)} world as the visual wrapper, not the whole idea. Hero copy: 20-35 words max.</p></div>`];
+      type.structure.slice(1).forEach((section,i)=>blocks.push(`<div class="section ${i<2?"req":"opt"}"><b>${i<2?"REQUIRED":"OPTIONAL"} - ${esc(section).toUpperCase()}</b><p>${esc(type.visual)}</p></div>`));
+      if(story)blocks.push(`<div class="section opt src"><b>PRODUCT TRUTH TO USE</b><p>${esc(story)}</p><small>Reduce to the shortest version that adds desire or belief.</small></div>`);
+      if(spark)blocks.push(`<div class="section opt src"><b>CREATIVE IDEA TO DEVELOP</b><p>${esc(spark)}</p><small>Keep the strongest part; improve or challenge the execution.</small></div>`);
+      blocks.push(`<div class="section req"><b>REQUIRED - FINAL ACTION</b><h3>${esc(offer)}</h3><p>Repeat the main CTA once. Make links obvious.</p></div>`);
+      blocks.push(`<div class="section omit"><b>OMIT</b><p>Repeated explanations, long copy, and more than two themed devices. Do not let the design world overpower the ${esc(type.name)} selling structure.</p></div>`);
+      return blocks.join("");
+    }
+    function build(){
+      let w=ws[sel], type=d.type || selectedType(), story=v("story"), spark=v("spark"), offer=v("offer")||"State the strongest truthful reason to act";
+      $("bt").textContent=`A restrained ${d.secs.toLowerCase()} ${type.name} email in the ${w.idea} world for ${v("product")}`;
+      $("blueprint").innerHTML=`<div class="wire">${sectionBlocks(type,story,spark,offer,w)}</div>`;
+      $("typeRules").innerHTML=`<div class="two"><div class="card"><h3>${esc(type.name)}</h3><p>${esc(type.purpose)}</p><h3>Best for</h3><p>${esc(type.bestFor)}</p></div><div class="card"><h3>Structure</h3><ol>${type.structure.map(x=>"<li>"+esc(x)+"</li>").join("")}</ol><h3>Visual direction</h3><p>${esc(type.visual)}</p></div></div>`;
+      $("rules").innerHTML=`<div class="two"><div class="card"><h3>${esc(w.idea)}</h3><p>${esc(w.description)}</p><h3>Why it works</h3><p>${esc(w.whyItWorks)}</p></div><div class="card"><h3>Ecommerce translation</h3><p>${esc(w.ecomTieIn)}</p><h3>Suggested CTA treatment</h3><p>${esc(w.suggestedCta||"SHOP NOW")}</p></div></div>`;
+      let heroPrompt=`Create a product-first Rock On Ruby email hero image for a ${type.name} campaign.\n\nCAMPAIGN TYPE: ${type.name}\nCAMPAIGN STRUCTURE: ${type.structure.join(" / ")}\nVISUAL DIRECTION FROM TYPE: ${type.visual}\nDESIGN WORLD: ${w.idea}\nWORLD PROMPT TO ADAPT: ${w.heroImagePrompt||"Create a product-first Rock On Ruby email hero image."}\n\nMake the real product unmistakable above the fold. Leave clean negative space for a headline and CTA. Keep it mobile-email friendly, commercially polished, and not poster-like.`;
+      $("hero").innerHTML=`<div class="mono">${esc(heroPrompt)}</div>`;
+      let master=`Act as a senior ecommerce email designer for Rock On Ruby.\n\nPRODUCT: ${v("product")}\nOBJECTIVE: ${v("objective")}\nEMAIL TYPE: ${type.name}\nEMAIL TYPE PURPOSE:\n${type.purpose}\n\nEMAIL TYPE STRUCTURE:\n${type.structure.map((x,i)=>`${i+1}. ${x}`).join("\n")}\n\nEMAIL TYPE VISUAL DIRECTION:\n${type.visual}\n\nEMAIL FORMAT: ${d.fmt}\nLENGTH: ${d.secs}\nVISUAL BALANCE: ${d.bal}\nPRODUCT TRUTH / INTERESTING DETAIL:\n${story||"None supplied. Do not invent one."}\n\nIDEA ALREADY IN MY HEAD:\n${spark||"None supplied. Recommend independently."}\n\nCHOSEN DESIGN WORLD: ${w.idea}\nCATEGORY: ${w.category}\nWHY THIS WORLD WORKS:\n${w.whyItWorks}\n\nECOMMERCE TRANSLATION:\n${w.ecomTieIn}\n\nSUGGESTED CTA:\n${w.suggestedCta||"SHOP NOW"}\n\nHERO IMAGE PROMPT TO USE OR ADAPT:\n${heroPrompt}\n\nOFFER/URGENCY: ${offer}\nPRODUCT LINK: ${v("link")||"Insert product link."}\n\nRULES:\nUse the EMAIL TYPE as the structure and sales logic.\nUse the DESIGN WORLD as the visual wrapper.\nUse this as design intelligence, not mandatory customer-facing copy.\nBuild a clean, mobile-first, conversion-led email.\nDo not include every idea or decorative device.\nKeep customer-facing copy concise.\nReturn the wireframe first, then concise copy.\nDo not create HTML until the wireframe is approved.`;
+      $("exports").innerHTML=`<div class="actions"><button class="btn blue" onclick="copyText('master')">Copy master email prompt</button><button class="btn" onclick="copyText('image')">Copy hero image prompt</button><button class="btn pink" onclick="openChat()">Copy + open ChatGPT</button></div><h3>Master email prompt</h3><div class="mono" id="master">${esc(master)}</div><h3>Hero image prompt</h3><div class="mono" id="image">${esc(heroPrompt)}</div>`;
+      latest=Math.max(latest,4);show(4);
+    }
+    function copyText(id){navigator.clipboard.writeText($(id).innerText)}
+    function openChat(){copyText("master");window.open("https://chatgpt.com/","_blank")}
+    $("go").onclick=analyse;
+    $("worldBtn").onclick=()=>{latest=Math.max(latest,3);renderWorlds();show(3)};
+    $("build").onclick=build;
+    document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));document.querySelectorAll(".pane").forEach(x=>x.classList.remove("on"));t.classList.add("on");$(t.dataset.p).classList.add("on")});
+  </script>
+</body>
+</html>
